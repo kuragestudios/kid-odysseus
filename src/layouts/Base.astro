@@ -51,6 +51,25 @@ const og = new URL(`${base}images/og.jpg`, Astro.site);
         operatingSystem: 'Web, Android',
         author: { '@type': 'Organization', name: 'Kurage Studios', url: 'https://kuragestudios.github.io/' },
         publisher: { '@type': 'Organization', name: 'Kurage Studios', url: 'https://kuragestudios.github.io/' },
+        sameAs: [
+          'https://kuragestudios.itch.io/kid-odysseus',
+          'https://play.google.com/store/apps/details?id=com.studiokurage.kid',
+          'https://kuragestudios.github.io/press-kit/kid-odysseus/',
+        ],
+        screenshot: [
+          new URL(`${base}images/carousel-run.jpg`, Astro.site).toString(),
+          new URL(`${base}images/carousel-gather.jpg`, Astro.site).toString(),
+          new URL(`${base}images/carousel-fight.jpg`, Astro.site).toString(),
+          new URL(`${base}images/carousel-retro.jpg`, Astro.site).toString(),
+        ],
+        trailer: {
+          '@type': 'VideoObject',
+          name: 'Kid Odysseus — Official Trailer',
+          description,
+          thumbnailUrl: 'https://img.youtube.com/vi/GdV5L1pPlcc/hqdefault.jpg',
+          embedUrl: 'https://www.youtube.com/embed/GdV5L1pPlcc',
+          contentUrl: 'https://www.youtube.com/watch?v=GdV5L1pPlcc',
+        },
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
       })} />
     )}

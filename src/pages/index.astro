@@ -266,6 +266,35 @@ const whatsNew = [
       </div>
     </div>
   </section>
+
+  <section id="faq" class="faq">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>Can I play Kid Odysseus free in my browser?</summary>
+          <p>Yes — Kid Odysseus runs free in your web browser with keyboard, touch, or gamepad controls, with no installation needed.</p>
+        </details>
+        <details>
+          <summary>What kind of game is Kid Odysseus?</summary>
+          <p>Kid Odysseus is a retro 8-bit maze arcade game — like Pac-Man with gravity — featuring 16 haunted mazes, magic pearls to collect, and monsters to dodge in 4-colour pixel art.</p>
+        </details>
+        <details>
+          <summary>Where else is Kid Odysseus available?</summary>
+          <p>Besides the free browser version, you can download Kid Odysseus for Windows and macOS on itch.io or play on Android via Google Play.</p>
+        </details>
+      </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        { '@type': 'Question', name: 'Can I play Kid Odysseus free in my browser?', acceptedAnswer: { '@type': 'Answer', text: 'Yes — Kid Odysseus runs free in your web browser with keyboard, touch, or gamepad controls, with no installation needed.' } },
+        { '@type': 'Question', name: 'What kind of game is Kid Odysseus?', acceptedAnswer: { '@type': 'Answer', text: 'Kid Odysseus is a retro 8-bit maze arcade game — like Pac-Man with gravity — featuring 16 haunted mazes, magic pearls to collect, and monsters to dodge in 4-colour pixel art.' } },
+        { '@type': 'Question', name: 'Where else is Kid Odysseus available?', acceptedAnswer: { '@type': 'Answer', text: 'Besides the free browser version, you can download Kid Odysseus for Windows and macOS on itch.io or play on Android via Google Play.' } },
+      ],
+    })} />
+  </section>
 </Base>
 
 <style>
@@ -338,4 +367,8 @@ const whatsNew = [
   .whatsnew { margin-top: 2rem; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.4rem; }
   .whatsnew h3 { font-size: 1rem; margin-bottom: 0.5em; }
   .whatsnew ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
+  .faq-list { display: grid; gap: 0.75rem; }
+  .faq-list details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1.1rem; }
+  .faq-list summary { cursor: pointer; font-weight: 600; color: var(--text); }
+  .faq-list p { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.95rem; }
 </style>
