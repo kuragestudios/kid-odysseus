@@ -38,6 +38,22 @@ const og = new URL(`${base}images/og.jpg`, Astro.site);
     <meta property="og:image" content={og} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@kuragestudios" />
+    {!bare && (
+      <script type="application/ld+json" set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'VideoGame',
+        name: 'Kid Odysseus',
+        description,
+        url: url.toString(),
+        image: og.toString(),
+        genre: ['Arcade', 'Action'],
+        applicationCategory: 'Game',
+        operatingSystem: 'Web, Android',
+        author: { '@type': 'Organization', name: 'Kurage Studios', url: 'https://kuragestudios.github.io/' },
+        publisher: { '@type': 'Organization', name: 'Kurage Studios', url: 'https://kuragestudios.github.io/' },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
+      })} />
+    )}
   </head>
   <body class:list={[{ bare }]}>
     {!bare && (
@@ -63,16 +79,19 @@ const og = new URL(`${base}images/og.jpg`, Astro.site);
       <footer class="site-footer">
         <div class="container footer-inner">
           <p>
-            © {new Date().getFullYear()} <a href="https://www.kuragestudios.com" target="_blank" rel="noopener">Kurage Studios</a> · made in Japan
+            © {new Date().getFullYear()} <a href="https://kuragestudios.github.io/" target="_blank" rel="noopener">Kurage Studios</a> · made in Japan
           </p>
           <p class="muted">
             <a href="https://kuragestudios.itch.io/kid-odysseus" target="_blank" rel="noopener">itch.io</a> ·
             <a href="https://play.google.com/store/apps/details?id=com.studiokurage.kid" target="_blank" rel="noopener">Google Play</a> ·
-            <a href="https://www.kuragestudios.com/press-kit/kid-odysseus/" target="_blank" rel="noopener">Press kit</a> ·
+            <a href="https://kuragestudios.github.io/press-kit/kid-odysseus/" target="_blank" rel="noopener">Press kit</a> ·
             <a href="mailto:kuragestudios@gmail.com">Contact</a>
           </p>
           <p class="muted">
-            Also in your browser: <a href="https://kuragestudios.github.io/just-maths-training/" target="_blank" rel="noopener">Just Maths Training</a>
+            Also from Kurage Studios: <a href="https://kuragestudios.github.io/drawfall/" target="_blank" rel="noopener">Drawfall</a> ·
+            <a href="https://kuragestudios.github.io/just-maths/" target="_blank" rel="noopener">Just Maths</a> ·
+            <a href="https://kuragestudios.github.io/paulo/" target="_blank" rel="noopener">Paulo</a> ·
+            <a href="https://kuragestudios.github.io/pipe-maze-3d/" target="_blank" rel="noopener">Pipe Maze 3D</a>
           </p>
         </div>
       </footer>
